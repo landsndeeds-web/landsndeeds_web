@@ -8,7 +8,7 @@ export default defineConfig({
   name: 'default',
   title: 'LandsnDeeds Studio',
 
-  projectId: 'apj45rqg',
+  projectId: 'your-project-id',
   dataset: 'production',
 
   basePath: '/studio',
