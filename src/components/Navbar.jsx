@@ -23,7 +23,7 @@ const Navbar = () => {
     { name: 'Properties', href: '/properties' },
     { name: 'Contact Us', href: '/contact' },
     { name: 'Appointment', href: '/contact' },
-    { name: 'Post Properties', href: '/contact' },
+    { name: 'Registration', href: '/contact' },
   ];
 
   return (

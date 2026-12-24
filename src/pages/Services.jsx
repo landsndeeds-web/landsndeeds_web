@@ -8,6 +8,7 @@ import ServicesDigitalSurvey from '../sections/ServicesDigitalSurvey';
 import ServicesLandClearance from '../sections/ServicesLandClearance';
 import ServicesCTA from '../sections/ServicesCTA';
 import KnowledgeCentre from '../sections/KnowledgeCentre';
+import BlogsGrid from '../sections/BlogsGrid';
 
 const Services = () => {
   useEffect(() => {
@@ -54,6 +55,9 @@ const Services = () => {
 
       {/* Knowledge Centre & Insights */}
       <KnowledgeCentre />
+
+      {/* Blog Articles */}
+      <BlogsGrid />
 
       {/* Call to Action */}
       <ServicesCTA />

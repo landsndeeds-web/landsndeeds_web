@@ -14,7 +14,7 @@ const HomeOfficeIntro = () => {
           
           {/* Left Column: Photo of Race Course Office */}
           <div className="lg:col-span-6 relative order-2 lg:order-1">
-            <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
+            <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[260px] sm:max-h-[380px] lg:max-h-none w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
               <img
                 src={officeImg}
                 alt="Lands N Deeds Race Course Office, Coimbatore"

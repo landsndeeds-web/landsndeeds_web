@@ -75,7 +75,7 @@ const Hero = () => {
   const currentSlide = slides[currentImageIndex];
 
   return (
-    <section ref={containerRef} className="relative min-h-screen w-full overflow-hidden flex items-center bg-[#0D1B2A] pt-24 pb-12">
+    <section ref={containerRef} className="relative h-[100dvh] min-h-[560px] max-h-[900px] w-full overflow-hidden flex items-center bg-[#0D1B2A] pt-24 pb-12">
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
         {slides.map((slide, i) => (

@@ -27,8 +27,8 @@ const consultationPillars = [
 
 const ServicesConsultation = () => {
   return (
-    <section id="consultation" className="py-12 md:py-18 bg-slate-50 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="consultation" className="py-8 md:py-12 bg-slate-50 relative overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A335E]/5 text-[#D6B97B] font-bold tracking-widest uppercase text-xs">
             <Headphones size={14} />

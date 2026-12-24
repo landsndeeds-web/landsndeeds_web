@@ -38,13 +38,13 @@ const KnowledgeCentre = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="knowledge-centre" className="pt-6 pb-8 md:pt-8 md:pb-10 relative overflow-hidden bg-gradient-to-b from-[#FAF8F2] via-white to-slate-50/80 border-t border-slate-200/80">
+    <section ref={sectionRef} id="knowledge-centre" className="py-6 md:py-8 relative overflow-hidden bg-gradient-to-b from-[#FAF8F2] via-white to-slate-50/80 border-t border-slate-200/80">
       {/* Decorative background glow */}
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle,rgba(197,160,89,0.08) 0%,transparent 70%)', transform: 'translate(20%,-20%)' }} />
       <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle,rgba(26,51,94,0.06) 0%,transparent 70%)', transform: 'translate(-20%,20%)' }} />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-200/90 relative overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-200/90 relative overflow-hidden">
 
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
 

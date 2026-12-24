@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 
 const ServicesCTA = () => {
   return (
-    <section className="py-24 bg-[#1A335E] relative overflow-hidden">
+    <section className="py-12 md:py-16 bg-[#1A335E] relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#D6B97B] blur-[150px] rounded-full" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400 blur-[150px] rounded-full" />
       </div>
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-10">
           <h2 className="text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-tight">
             Find world Best <span className="gold-gradient">Services & Resources!</span>
