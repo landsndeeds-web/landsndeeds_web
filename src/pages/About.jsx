@@ -27,12 +27,14 @@ const About = () => {
 
   return (
     <main className="pt-20 bg-white overflow-hidden">
-      {/* 1. Header Banner & Section a: About Team */}
+      {/* 1. Header Banner */}
       <AboutHero />
-      <AboutTeam />
 
       {/* 2. Section b & c: Our Vision, Mission & Strategic Goals */}
       <AboutVisionMission />
+
+      {/* 3. Section a: About Team */}
+      <AboutTeam />
 
       {/* 4. Section d: Infrastructure */}
       <AboutInfrastructure />

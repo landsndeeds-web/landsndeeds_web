@@ -7,6 +7,7 @@ import ServicesRegistration from '../sections/ServicesRegistration';
 import ServicesDigitalSurvey from '../sections/ServicesDigitalSurvey';
 import ServicesLandClearance from '../sections/ServicesLandClearance';
 import ServicesCTA from '../sections/ServicesCTA';
+import KnowledgeCentre from '../sections/KnowledgeCentre';
 
 const Services = () => {
   useEffect(() => {
@@ -50,6 +51,9 @@ const Services = () => {
 
       {/* Section f: Land Clearance and Approvals */}
       <ServicesLandClearance />
+
+      {/* Knowledge Centre & Insights */}
+      <KnowledgeCentre />
 
       {/* Call to Action */}
       <ServicesCTA />

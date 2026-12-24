@@ -26,13 +26,6 @@ const contactCards = [
     cta: { label: 'Send Email', href: 'mailto:landsndeeds@gmail.com' },
     color: '#1A335E',
   },
-  {
-    icon: Clock,
-    title: 'Working Hours',
-    lines: ['Monday – Saturday', '9:00 AM – 6:00 PM', 'Sunday: Appointment Only'],
-    cta: null,
-    color: '#D6B97B',
-  },
 ];
 
 const ContactInfoCards = () => {
@@ -53,8 +46,8 @@ const ContactInfoCards = () => {
           </p>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        {/* 3 Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {contactCards.map((card, idx) => {
             const Icon = card.icon;
             return (

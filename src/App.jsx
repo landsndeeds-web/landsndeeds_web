@@ -12,6 +12,8 @@ const Properties = lazy(() => import('./pages/Properties'));
 const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogDetails = lazy(() => import('./pages/BlogDetails'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Appointment = lazy(() => import('./pages/Appointment'));
+const Registration = lazy(() => import('./pages/Registration'));
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
 const PageLoader = () => (
@@ -39,6 +41,8 @@ function App() {
               <Route path="/blogs" element={<Blogs />} />
               <Route path="/blogs/:slug" element={<BlogDetails />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/appointment" element={<Appointment />} />
+              <Route path="/registration" element={<Registration />} />
             </Route>
           </Routes>
         </Suspense>

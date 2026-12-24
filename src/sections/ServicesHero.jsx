@@ -11,8 +11,8 @@ const servicesNav = [
 
 const ServicesHero = () => {
   return (
-    <section className="py-14 md:py-20 luxury-gradient-bg relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section className="py-10 md:py-14 luxury-gradient-bg relative overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-5">
           <motion.span 
             initial={{ opacity: 0, y: 20 }}

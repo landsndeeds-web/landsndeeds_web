@@ -273,13 +273,30 @@ const property = {
       title: 'Category',
       options: {
         list: [
-          { title: 'Residential', value: 'Residential' },
-          { title: 'Commercial', value: 'Commercial' },
-          { title: 'Agricultural', value: 'Agricultural' },
-          { title: 'Coastal', value: 'Coastal' }
+          { title: 'Residential properties', value: 'Residential properties' },
+          { title: 'Commercial properties', value: 'Commercial properties' },
+          { title: 'Lease / Rental properties', value: 'Lease / Rental properties' },
+          { title: 'Agricultural land', value: 'Agricultural land' }
         ],
         layout: 'radio',
         direction: 'horizontal'
+      }
+    },
+    {
+      name: 'subCategory',
+      type: 'string',
+      title: 'Property Sub-Type',
+      options: {
+        list: [
+          { title: 'Residential land', value: 'Residential land' },
+          { title: 'Individual House', value: 'Individual House' },
+          { title: 'Apartment', value: 'Apartment' },
+          { title: 'Villa', value: 'Villa' },
+          { title: 'Building', value: 'Building' },
+          { title: 'Commercial land for Industrial purpose', value: 'Commercial land for Industrial purpose' },
+          { title: 'Land', value: 'Land' },
+          { title: 'Commercial Building', value: 'Commercial Building' }
+        ]
       }
     },
     { name: 'location', type: 'string', title: 'Location (e.g., Sowripalayam, Coimbatore)' },

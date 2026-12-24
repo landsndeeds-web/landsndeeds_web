@@ -65,16 +65,11 @@ const Home = () => {
       {/* 3. The 360° Shield */}
       <HomeShieldSection />
 
-      {/* 4. Proven Client Logos */}
-      <HomeClientLogos />
-
-      {/* 5. Leadership & Trust */}
+      {/* 4. Leadership & Trust */}
       <HomeLeadership />
 
-
-
-      {/* 6. Knowledge Centre */}
-      <KnowledgeCentre />
+      {/* 5. Proven Client Logos (Bottom of page) */}
+      <HomeClientLogos />
 
       {/* 7. Testimonials (Hidden) */}
       {/* <Testimonials /> */}

@@ -3,14 +3,37 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Expand, ArrowRight, ShieldCheck, X, FileText, CheckCircle2 } from 'lucide-react';
 import { client, urlFor } from '../sanity/client';
 
+const PROPERTY_CATEGORIES = [
+  {
+    name: 'All',
+    subTypes: [],
+  },
+  {
+    name: 'Residential properties',
+    subTypes: ['Residential land', 'Individual House', 'Apartment', 'Villa'],
+  },
+  {
+    name: 'Commercial properties',
+    subTypes: ['Building', 'Commercial land for Industrial purpose', 'Land'],
+  },
+  {
+    name: 'Lease / Rental properties',
+    subTypes: ['Commercial Building', 'Land'],
+  },
+  {
+    name: 'Agricultural land',
+    subTypes: [],
+  },
+];
+
 const PropertiesGrid = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
+  const [selectedSubFilter, setSelectedSubFilter] = useState('All');
   const [inquiryProperty, setInquiryProperty] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
 
   const [propertyList, setPropertyList] = useState([]);
-  const [categories, setCategories] = useState(['All']);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,6 +43,7 @@ const PropertiesGrid = () => {
           _id,
           title,
           category,
+          subCategory,
           location,
           price,
           area,
@@ -29,15 +53,6 @@ const PropertiesGrid = () => {
         }`;
         
         const results = await client.fetch(query);
-        
-        let extractedCategories = new Set(['All']);
-        results.forEach(prop => {
-          if (prop.category) {
-            extractedCategories.add(prop.category);
-          }
-        });
-
-        setCategories(Array.from(extractedCategories));
         setPropertyList(results);
       } catch (error) {
         console.error("Failed to fetch properties:", error);
@@ -49,9 +64,13 @@ const PropertiesGrid = () => {
     fetchProperties();
   }, []);
 
-  const filteredProperties = selectedFilter === 'All'
-    ? propertyList
-    : propertyList.filter(prop => prop.category === selectedFilter);
+  const activeCategoryObj = PROPERTY_CATEGORIES.find(c => c.name === selectedFilter) || PROPERTY_CATEGORIES[0];
+
+  const filteredProperties = propertyList.filter(prop => {
+    const matchesCategory = selectedFilter === 'All' || prop.category === selectedFilter;
+    const matchesSubCategory = selectedSubFilter === 'All' || prop.subCategory === selectedSubFilter;
+    return matchesCategory && matchesSubCategory;
+  });
 
   const handleInquirySubmit = (e) => {
     e.preventDefault();
@@ -69,21 +88,44 @@ const PropertiesGrid = () => {
         <div className="container mx-auto px-6">
           
           {/* Category Filter Buttons */}
-          <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 mb-16">
-            {categories.map((category) => (
+          <div className="flex flex-wrap justify-center items-center gap-3 md:gap-4 mb-6">
+            {PROPERTY_CATEGORIES.map((category) => (
               <button
-                key={category}
-                onClick={() => setSelectedFilter(category)}
-                className={`px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 relative overflow-hidden border ${
-                  selectedFilter === category
+                key={category.name}
+                onClick={() => {
+                  setSelectedFilter(category.name);
+                  setSelectedSubFilter('All');
+                }}
+                className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 relative overflow-hidden border cursor-pointer ${
+                  selectedFilter === category.name
                     ? 'bg-[#1A335E] text-white border-[#1A335E] shadow-lg shadow-blue-900/10'
                     : 'text-gray-600 border-gray-200 bg-white hover:border-[#D6B97B] hover:text-[#D6B97B]'
                 }`}
               >
-                {category}
+                {category.name}
               </button>
             ))}
           </div>
+
+          {/* Sub-Category Filter Buttons */}
+          {activeCategoryObj.subTypes.length > 0 && (
+            <div className="flex flex-wrap justify-center items-center gap-2.5 mb-12">
+              {['All', ...activeCategoryObj.subTypes].map((sub) => (
+                <button
+                  key={sub}
+                  onClick={() => setSelectedSubFilter(sub)}
+                  className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all border cursor-pointer ${
+                    selectedSubFilter === sub
+                      ? 'bg-[#D6B97B] text-[#0D1B2A] border-[#D6B97B] shadow-sm'
+                      : 'text-slate-600 border-slate-200 bg-white hover:border-[#D6B97B]'
+                  }`}
+                >
+                  {sub === 'All' ? `All ${activeCategoryObj.name}` : sub}
+                </button>
+              ))}
+            </div>
+          )}
+          {activeCategoryObj.subTypes.length === 0 && <div className="mb-10" />}
 
           {isLoading ? (
             <div className="flex justify-center items-center py-20">

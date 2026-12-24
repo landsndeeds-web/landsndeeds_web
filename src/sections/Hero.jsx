@@ -75,7 +75,7 @@ const Hero = () => {
   const currentSlide = slides[currentImageIndex];
 
   return (
-    <section ref={containerRef} className="relative min-h-screen w-full overflow-hidden flex items-center bg-[#0D1B2A] pt-24 pb-12">
+    <section ref={containerRef} className="relative h-[100dvh] min-h-[560px] max-h-[900px] w-full overflow-hidden flex items-center bg-[#0D1B2A] pt-24 pb-12">
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
         {slides.map((slide, i) => (
@@ -93,13 +93,6 @@ const Hero = () => {
       <div ref={textContainerRef} className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl space-y-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
           <div className="overflow-hidden">
-            <div className="reveal-tagline inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-bold tracking-[0.2em] uppercase text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-              {currentSlide.tagline}
-            </div>
-          </div>
-
-          <div className="overflow-hidden">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-[1.15] tracking-tight">
               {currentSlide.headline.split(' ').map((word, i) => (
                 <span key={i} className="inline-block overflow-hidden mr-[0.25em] last:mr-0">
@@ -115,23 +108,6 @@ const Hero = () => {
             <p className="reveal-subtext text-base sm:text-lg lg:text-xl text-slate-100 max-w-2xl leading-relaxed font-normal">
               {currentSlide.subtext}
             </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 pt-3">
-            <a
-              href="/properties"
-              id="hero-find-verified-property-btn"
-              className="reveal-btn px-8 py-4 bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] hover:from-[#D97706] hover:to-[#F59E0B] text-slate-950 rounded-full font-extrabold transition-all transform hover:scale-105 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center gap-2.5 no-underline shadow-xl shadow-amber-500/30"
-            >
-              <span>🔍</span> Find Verified Property
-            </a>
-            <a
-              href="/services"
-              id="hero-verify-existing-property-btn"
-              className="reveal-btn px-8 py-4 bg-white/10 hover:bg-white/20 border-2 border-white/60 hover:border-white text-white rounded-full font-bold transition-all uppercase tracking-wider text-xs sm:text-sm backdrop-blur-md inline-flex items-center gap-2.5 no-underline shadow-lg"
-            >
-              <span>🛡️</span> Verify Existing Property
-            </a>
           </div>
         </div>
       </div>

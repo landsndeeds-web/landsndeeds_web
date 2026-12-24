@@ -50,15 +50,6 @@ const HomeShieldSection = () => {
               Our multidisciplinary methodology breaks down property security into four structured, audit-ready operational anchors.
             </p>
           </div>
-
-          <Link
-            to="/services"
-            id="shield-explore-services-btn"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-[#1A335E] via-[#0D1B2A] to-[#1A335E] hover:from-[#0D1B2A] hover:to-[#1A335E] text-white rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm transition-all duration-300 shadow-xl shadow-[#1A335E]/25 hover:shadow-[#1A335E]/40 hover:-translate-y-0.5 group shrink-0 mt-4 md:mt-0"
-          >
-            <span>Explore All Services</span>
-            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </div>
 
         {/* 4 Cards — matching AboutMission card style */}
