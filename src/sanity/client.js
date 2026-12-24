@@ -2,7 +2,7 @@ import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 
 export const client = createClient({
-  projectId: 'your-project-id',
+  projectId: 'apj45rqg',
   dataset: 'production', // Default dataset name for Sanity
   useCdn: false, // `false` provides instant live updates when you publish
   apiVersion: '2024-01-01', // Stable API version
