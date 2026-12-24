@@ -4,11 +4,12 @@ import logo from '../assets/Logo_lnd.webp';
 
 const quickLinks = [
   { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
+  { name: 'About Us', href: '/about' },
   { name: 'Services', href: '/services' },
   { name: 'Properties', href: '/properties' },
-  { name: 'Blog', href: '/blogs' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Contact Us', href: '/contact' },
+  { name: 'Appointment', href: '/appointment' },
+  { name: 'Registration', href: '/registration' },
 ];
 
 const Footer = () => {
