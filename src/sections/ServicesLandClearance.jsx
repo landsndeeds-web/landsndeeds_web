@@ -75,16 +75,6 @@ const ServicesLandClearance = () => {
             );
           })}
         </div>
-
-        <div className="text-center mt-10">
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#1A335E] text-[#D6B97B] font-bold text-xs uppercase tracking-widest hover:bg-[#0D1B2A] transition-all shadow-md"
-          >
-            <span>Request Land Clearance Support</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
       </div>
     </section>
   );

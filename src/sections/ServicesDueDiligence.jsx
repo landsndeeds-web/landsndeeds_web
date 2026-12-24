@@ -79,16 +79,6 @@ const ServicesDueDiligence = () => {
             );
           })}
         </div>
-
-        <div className="text-center mt-10">
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#D6B97B] text-[#0D1B2A] font-bold text-xs uppercase tracking-widest hover:bg-white transition-all shadow-lg"
-          >
-            <span>Order 360° Due Diligence Report</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
       </div>
     </section>
   );

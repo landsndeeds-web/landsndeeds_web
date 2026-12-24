@@ -66,16 +66,6 @@ const ServicesLegal = () => {
                 );
               })}
             </div>
-
-            <div className="pt-2">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A335E] text-[#D6B97B] font-bold text-xs uppercase tracking-widest hover:bg-[#0D1B2A] transition-all"
-              >
-                <span>Request Legal Opinion</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
           </div>
 
           {/* Right Side: Visual Image & Floating Card */}

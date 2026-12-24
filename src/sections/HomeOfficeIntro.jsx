@@ -79,18 +79,6 @@ const HomeOfficeIntro = () => {
                 </span>
               </div>
             </div>
-
-            {/* Interactive CTA Button */}
-            <div className="pt-2">
-              <Link
-                to="/about"
-                id="home-about-explore-btn"
-                className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#1A335E] via-[#0D1B2A] to-[#1A335E] hover:from-[#0D1B2A] hover:to-[#1A335E] text-white rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm transition-all duration-300 shadow-xl shadow-[#1A335E]/25 hover:shadow-[#1A335E]/40 hover:-translate-y-0.5 group"
-              >
-                <span>Learn More About Us</span>
-                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-              </Link>
-            </div>
           </div>
 
         </div>

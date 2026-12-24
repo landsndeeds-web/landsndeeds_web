@@ -15,11 +15,6 @@ const ServicesCTA = () => {
           <p className="text-gray-300 text-lg leading-relaxed">
             Discover top-tier solutions for all your property needs. Whether it’s agricultural land, commercial spaces, industrial zones, or residential properties, we provide expert guidance and unmatched resources that could help you to achieve your goals.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-6 pt-6">
-            <Link to="/contact" className="px-10 py-4 bg-[#D6B97B] text-[#0F0F0F] rounded-full font-bold hover:bg-white transition-all transform hover:scale-105 uppercase tracking-widest text-xs">
-              Contact Us
-            </Link>
-          </div>
         </div>
       </div>
     </section>
