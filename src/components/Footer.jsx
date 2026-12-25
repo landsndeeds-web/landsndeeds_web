@@ -84,7 +84,15 @@ const Footer = () => {
                 <MapPin className="text-[#F3DA90] shrink-0 mt-0.5" size={16} />
                 <div className="space-y-1.5 leading-relaxed">
                   <div>
-                    <span className="text-[#F3DA90] font-semibold">Coimbatore:</span> No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.
+                    <span className="text-[#F3DA90] font-semibold">Coimbatore:</span>{' '}
+                    <a
+                      href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-300 hover:text-[#F3DA90] transition-colors no-underline"
+                    >
+                      No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.
+                    </a>
                   </div>
                   <div>
                     <span className="text-[#F3DA90] font-semibold">Bangalore:</span>{' '}

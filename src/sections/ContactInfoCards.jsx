@@ -75,16 +75,30 @@ const ContactInfoCards = () => {
                       if (line.startsWith('Coimbatore:')) {
                         return (
                           <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-                            <span className="text-[#1A335E] font-bold">Coimbatore:</span>
-                            {line.replace('Coimbatore:', '')}
+                            <span className="text-[#1A335E] font-bold">Coimbatore:</span>{' '}
+                            <a
+                              href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-[#1A335E] underline decoration-slate-300 underline-offset-2 transition-colors"
+                            >
+                              {line.replace('Coimbatore:', '').trim()}
+                            </a>
                           </p>
                         );
                       }
                       if (line.startsWith('Bangalore:')) {
                         return (
                           <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-                            <span className="text-[#B8860B] font-bold">Bangalore:</span>
-                            {line.replace('Bangalore:', '')}
+                            <span className="text-[#B8860B] font-bold">Bangalore:</span>{' '}
+                            <a
+                              href="https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-[#B8860B] underline decoration-slate-300 underline-offset-2 transition-colors"
+                            >
+                              {line.replace('Bangalore:', '').trim()}
+                            </a>
                           </p>
                         );
                       }
