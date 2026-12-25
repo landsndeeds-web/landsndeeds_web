@@ -4,7 +4,6 @@ import { MessageSquare, Phone, MapPin, Clock } from 'lucide-react';
 const pills = [
   { icon: Phone, label: 'Call: 0422-4359777' },
   { icon: MapPin, label: 'Coimbatore, Tamil Nadu' },
-  { icon: Clock, label: 'Mon – Sat: 9 AM – 6 PM' },
 ];
 
 const ContactHero = () => {
