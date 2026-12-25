@@ -56,7 +56,8 @@ const ContactFormSection = () => {
             {/* Contact Quick Info */}
             <div className="bg-slate-50 rounded-2xl border border-gray-200/80 p-5 sm:p-6 space-y-4">
               {[
-                { icon: MapPin, title: 'Head Office', body: 'No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.' },
+                { icon: MapPin, title: 'Head Office (Coimbatore)', body: 'No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.' },
+                { icon: MapPin, title: 'Bangalore Office', body: 'X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.' },
                 { icon: Phone, title: 'Phone Numbers', body: '0422-4359777 | +91 70105 92827 | +91 99449 92530' },
                 { icon: Mail, title: 'Email Address', body: 'landsndeeds@gmail.com' },
               ].map(({ icon: Icon, title, body }, i) => (

@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion';
-import { Scale, FileText, ShieldCheck, FileCheck, CheckCircle2, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import legalImg from '../assets/vision_image.webp';
+import { Scale, FileText, ShieldCheck, FileCheck } from 'lucide-react';
 
 const legalServicesList = [
   {
@@ -30,72 +28,40 @@ const ServicesLegal = () => {
   return (
     <section id="property-legal-services" className="py-8 md:py-12 bg-white relative overflow-hidden">
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Side: Content */}
-          <div className="lg:col-span-8 space-y-2.5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A335E]/5 text-[#D6B97B] font-bold tracking-widest uppercase text-xs">
-              <Scale size={14} />
-              Legal Verification &amp; Advisory
-            </span>
-            <h2 className="text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
-              Property - <span className="gold-gradient">Legal Services</span>
-            </h2>
-            <p className="text-gray-600 leading-relaxed text-sm font-normal">
-              Navigating property law requires absolute precision. Our legal team, guided by senior Advocates and legal specialists, delivers watertight legal opinions, title checks, and document drafting to safeguard your investments across Tamil Nadu.
-            </p>
+        <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A335E]/5 text-[#D6B97B] font-bold tracking-widest uppercase text-xs">
+            <Scale size={14} />
+            Legal Verification &amp; Advisory
+          </span>
+          <h2 className="text-3xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
+            Property - <span className="gold-gradient">Legal Services</span>
+          </h2>
+          <p className="text-gray-600 leading-relaxed text-sm md:text-base font-normal">
+            Navigating property law requires absolute precision. Our legal team, guided by senior Advocates and legal specialists, delivers watertight legal opinions, title checks, and document drafting to safeguard your investments across Tamil Nadu.
+          </p>
+        </div>
 
-            {/* Feature Cards Grid */}
-            <div className="grid sm:grid-cols-2 gap-3 pt-1">
-              {legalServicesList.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    viewport={{ once: true }}
-                    className="p-3 rounded-xl bg-slate-50 border border-gray-200/80 hover:border-[#D6B97B] hover:shadow-md transition-all duration-300 space-y-1"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-[#1A335E]/10 flex items-center justify-center text-[#1A335E] shrink-0">
-                        <Icon size={15} />
-                      </div>
-                      <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E] text-sm">{item.title}</h3>
-                    </div>
-                    <p className="text-gray-500 text-xs leading-relaxed">{item.desc}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Side: Visual Image & Floating Card */}
-          <div className="lg:col-span-4 relative max-w-sm mx-auto lg:max-w-none w-full">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-gray-100 group">
-              <img
-                src={legalImg}
-                alt="Property Legal Services - Lands N Deeds"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A335E]/70 via-transparent to-transparent" />
-            </div>
-
-            {/* Floating Badge */}
-            <div className="absolute -bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-xl border border-gray-200">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#D6B97B]/20 flex items-center justify-center text-[#1A335E] shrink-0">
-                  <CheckCircle2 size={20} className="text-[#D6B97B]" />
+        {/* 4-Column Cards Grid matching other sections */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {legalServicesList.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                viewport={{ once: true }}
+                className="p-5 rounded-2xl bg-slate-50 border border-gray-200/80 hover:border-[#D6B97B] hover:shadow-lg transition-all duration-300 space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#1A335E]/10 flex items-center justify-center text-[#1A335E]">
+                  <Icon size={20} />
                 </div>
-                <div>
-                  <h4 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E] text-xs uppercase tracking-wider">100% Legal Safeguard</h4>
-                  <p className="text-gray-600 text-xs mt-0.5">
-                    Verified by practicing High Court Advocates and domain legal experts.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+                <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E] text-base">{item.title}</h3>
+                <p className="text-gray-500 text-xs md:text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

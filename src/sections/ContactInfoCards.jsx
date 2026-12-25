@@ -6,10 +6,13 @@ const contactCards = [
     icon: MapPin,
     title: 'Head Office',
     lines: [
-      'No: 62, GV Residency, Sowripalayam,',
-      'Coimbatore – 641028, Tamil Nadu.',
+      'Coimbatore: No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.',
+      'Bangalore: X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.',
     ],
-    cta: { label: 'Get Directions', href: 'https://maps.google.com/?q=Sowripalayam+Coimbatore' },
+    cta: {
+      label: 'Bangalore Directions',
+      href: "https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    },
     color: '#1A335E',
   },
   {
@@ -67,10 +70,42 @@ const ContactInfoCards = () => {
                     <Icon size={20} style={{ color: card.color }} />
                   </div>
                   <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E] text-base">{card.title}</h3>
-                  <div className="space-y-0.5">
-                    {card.lines.map((line, i) => (
-                      <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">{line}</p>
-                    ))}
+                  <div className="space-y-1.5">
+                    {card.lines.map((line, i) => {
+                      if (line.startsWith('Coimbatore:')) {
+                        return (
+                          <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                            <span className="text-[#1A335E] font-bold">Coimbatore:</span>{' '}
+                            <a
+                              href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-[#1A335E] underline decoration-slate-300 underline-offset-2 transition-colors"
+                            >
+                              {line.replace('Coimbatore:', '').trim()}
+                            </a>
+                          </p>
+                        );
+                      }
+                      if (line.startsWith('Bangalore:')) {
+                        return (
+                          <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                            <span className="text-[#B8860B] font-bold">Bangalore:</span>{' '}
+                            <a
+                              href="https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-[#B8860B] underline decoration-slate-300 underline-offset-2 transition-colors"
+                            >
+                              {line.replace('Bangalore:', '').trim()}
+                            </a>
+                          </p>
+                        );
+                      }
+                      return (
+                        <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">{line}</p>
+                      );
+                    })}
                   </div>
                 </div>
 
