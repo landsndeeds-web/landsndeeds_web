@@ -82,9 +82,22 @@ const Footer = () => {
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li className="flex gap-2.5 items-start">
                 <MapPin className="text-[#F3DA90] shrink-0 mt-0.5" size={16} />
-                <span className="leading-relaxed">
-                  No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.
-                </span>
+                <div className="space-y-1.5 leading-relaxed">
+                  <div>
+                    <span className="text-[#F3DA90] font-semibold">Coimbatore:</span> No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.
+                  </div>
+                  <div>
+                    <span className="text-[#F3DA90] font-semibold">Bangalore:</span>{' '}
+                    <a
+                      href="https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-300 hover:text-[#F3DA90] transition-colors no-underline"
+                    >
+                      X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.
+                    </a>
+                  </div>
+                </div>
               </li>
               <li className="flex gap-2.5 items-center">
                 <Phone className="text-[#10B981] shrink-0" size={16} />

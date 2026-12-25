@@ -6,6 +6,7 @@ import ServicesDueDiligence from '../sections/ServicesDueDiligence';
 import ServicesRegistration from '../sections/ServicesRegistration';
 import ServicesDigitalSurvey from '../sections/ServicesDigitalSurvey';
 import ServicesLandClearance from '../sections/ServicesLandClearance';
+import ServicesPropertyMaintenance from '../sections/ServicesPropertyMaintenance';
 import ServicesCTA from '../sections/ServicesCTA';
 import KnowledgeCentre from '../sections/KnowledgeCentre';
 
@@ -51,6 +52,9 @@ const Services = () => {
 
       {/* Section f: Land Clearance and Approvals */}
       <ServicesLandClearance />
+
+      {/* Section g: Property Maintenance */}
+      <ServicesPropertyMaintenance />
 
       {/* Knowledge Centre & Insights */}
       <KnowledgeCentre />
