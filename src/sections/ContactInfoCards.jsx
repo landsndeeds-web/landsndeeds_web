@@ -4,12 +4,16 @@ import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 const contactCards = [
   {
     icon: MapPin,
-    title: 'Head Office',
+    title: 'Our Offices',
     lines: [
-      'Coimbatore: No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.',
+      'Coimbatore: 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.',
       'Bangalore: X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.',
     ],
     cta: {
+      label: 'Coimbatore Directions',
+      href: 'https://maps.app.goo.gl/dFUv4femmkoFurBy8',
+    },
+    secondaryCta: {
       label: 'Bangalore Directions',
       href: "https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     },
@@ -41,10 +45,10 @@ const ContactInfoCards = () => {
             <MapPin size={14} />
             Our Contact Details
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E]">
             Reach Us <span className="gold-gradient">Anywhere</span>
           </h2>
-          <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+          <p className="text-gray-500 text-base md:text-lg leading-relaxed">
             Visit our office, call, or email — we're always available to assist with your property queries.
           </p>
         </div>
@@ -69,15 +73,15 @@ const ContactInfoCards = () => {
                   >
                     <Icon size={20} style={{ color: card.color }} />
                   </div>
-                  <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E] text-base">{card.title}</h3>
+                  <h3 className={`font-['Plus_Jakarta_Sans',sans-serif] font-bold text-lg ${card.title === 'Our Offices' ? '!text-[#B8860B]' : 'text-[#1A335E]'}`}>{card.title}</h3>
                   <div className="space-y-1.5">
                     {card.lines.map((line, i) => {
                       if (line.startsWith('Coimbatore:')) {
                         return (
-                          <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                          <p key={i} className="text-gray-500 text-sm sm:text-base leading-relaxed">
                             <span className="text-[#1A335E] font-bold">Coimbatore:</span>{' '}
                             <a
-                              href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                              href="https://maps.app.goo.gl/dFUv4femmkoFurBy8"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-[#1A335E] underline decoration-slate-300 underline-offset-2 transition-colors"
@@ -89,7 +93,7 @@ const ContactInfoCards = () => {
                       }
                       if (line.startsWith('Bangalore:')) {
                         return (
-                          <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                          <p key={i} className="text-gray-500 text-sm sm:text-base leading-relaxed">
                             <span className="text-[#B8860B] font-bold">Bangalore:</span>{' '}
                             <a
                               href="https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
@@ -109,16 +113,31 @@ const ContactInfoCards = () => {
                   </div>
                 </div>
 
-                {card.cta && (
-                  <a
-                    href={card.cta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-[#D6B97B] font-bold text-xs uppercase tracking-wider hover:gap-2.5 transition-all duration-300 no-underline"
-                  >
-                    {card.cta.label}
-                    <ArrowRight size={13} />
-                  </a>
+                {(card.cta || card.secondaryCta) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    {card.cta && (
+                      <a
+                        href={card.cta.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#D6B97B] font-bold text-xs uppercase tracking-wider hover:gap-2.5 transition-all duration-300 no-underline"
+                      >
+                        {card.cta.label}
+                        <ArrowRight size={13} />
+                      </a>
+                    )}
+                    {card.secondaryCta && (
+                      <a
+                        href={card.secondaryCta.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#1A335E] font-bold text-xs uppercase tracking-wider hover:gap-2.5 transition-all duration-300 no-underline"
+                      >
+                        {card.secondaryCta.label}
+                        <ArrowRight size={13} />
+                      </a>
+                    )}
+                  </div>
                 )}
 
                 {!card.cta && (

@@ -45,9 +45,6 @@ const Footer = () => {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.08] border border-white/15 text-slate-200 text-[11px] font-bold">
                 <CheckCircle2 size={13} className="text-[#10B981]" /> 100% Legal Due Diligence
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.08] border border-white/15 text-slate-200 text-[11px] font-bold">
-                <CheckCircle2 size={13} className="text-[#F3DA90]" /> Verified Listings
-              </span>
             </div>
           </div>
 
@@ -86,12 +83,12 @@ const Footer = () => {
                   <div>
                     <span className="text-[#F3DA90] font-semibold">Coimbatore:</span>{' '}
                     <a
-                      href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                      href="https://maps.app.goo.gl/dFUv4femmkoFurBy8"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-slate-300 hover:text-[#F3DA90] transition-colors no-underline"
                     >
-                      No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.
+                      42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.
                     </a>
                   </div>
                   <div>

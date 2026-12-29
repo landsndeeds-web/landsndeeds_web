@@ -3,7 +3,7 @@ import { ShieldCheck, Award, MapPin, Sparkles } from 'lucide-react';
 
 const AboutHero = () => {
   return (
-    <section className="py-12 md:py-16 bg-gradient-to-br from-[#0B1522] via-[#1A335E] to-[#0D1B2A] text-white relative overflow-hidden border-b border-[#C5A059]/20">
+    <section className="py-8 md:py-12 bg-gradient-to-br from-[#0B1522] via-[#1A335E] to-[#0D1B2A] text-white relative overflow-hidden border-b border-[#C5A059]/20">
       {/* Decorative glows */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -24,7 +24,7 @@ const AboutHero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-[1.12] tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-[1.12] tracking-tight"
           >
             About <span className="bg-gradient-to-r from-[#F3E5AB] via-[#E5C378] to-[#C5A059] bg-clip-text text-transparent">Lands N Deeds</span>
           </motion.h1>
@@ -33,7 +33,7 @@ const AboutHero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="!text-slate-100 text-base md:text-xl max-w-2xl mx-auto leading-relaxed font-normal"
+            className="!text-slate-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-normal"
           >
             Unparalleled domain expertise in real estate transactions, property due diligence, legal verification, and land management across Tamil Nadu.
           </motion.p>

@@ -50,21 +50,21 @@ const projects = [
 
 const AboutLandBanks = () => {
   return (
-    <section id="land-banks" className="py-8 md:py-10 bg-gradient-to-b from-[#0B1524] via-[#0F1E36] to-[#0A1322] text-white relative overflow-hidden font-['Plus_Jakarta_Sans',sans-serif]">
+    <section id="land-banks" className="py-10 md:py-14 bg-[#FAF8F2] text-[#0D1B2A] relative overflow-hidden font-['Plus_Jakarta_Sans',sans-serif] border-y border-amber-200/50">
       {/* Background Subtle Gold Glow */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-6 md:mb-8 space-y-2 max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/15 text-[#F3DA90] border border-[#D4AF37]/30 font-extrabold tracking-wider uppercase text-xs">
-            <Landmark size={14} className="text-[#F3DA90]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 font-extrabold tracking-wider uppercase text-xs">
+            <Landmark size={14} className="text-[#C5A059]" />
             Executed Projects &amp; Land Banks
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight">
-            Our Land Banks &amp; <span className="bg-gradient-to-r from-[#F3DA90] via-[#E5C378] to-[#D4AF37] bg-clip-text text-transparent">Executed Projects</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0D1B2A] leading-tight">
+            Our Land Banks &amp; <span className="bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#C5A059] bg-clip-text text-transparent">Executed Projects</span>
           </h2>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed font-normal">
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed font-normal">
             Strategic land holdings, verified layouts, and successfully executed property transactions handled with 100% legal precision across Tamil Nadu.
           </p>
         </div>
@@ -78,7 +78,7 @@ const AboutLandBanks = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
               viewport={{ once: true }}
-              className="group relative bg-[#102035]/80 backdrop-blur-md rounded-2xl border border-white/10 overflow-hidden hover:border-[#D4AF37]/80 hover:shadow-[0_12px_30px_rgba(212,175,55,0.15)] transition-all duration-300 flex flex-col justify-between"
+              className="group relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-[#D4AF37] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Image */}
@@ -96,22 +96,22 @@ const AboutLandBanks = () => {
 
                 {/* Body */}
                 <div className="p-4 space-y-2.5">
-                  <span className="text-[#F3DA90] text-[11px] font-extrabold uppercase tracking-wider block">
+                  <span className="text-[#B8860B] text-[11px] font-extrabold uppercase tracking-wider block">
                     {project.category}
                   </span>
-                  <h3 className="text-sm md:text-base font-bold text-white group-hover:text-[#F3DA90] transition-colors leading-snug">
+                  <h3 className="text-sm md:text-base font-bold text-[#0D1B2A] group-hover:text-[#1A335E] transition-colors leading-snug">
                     {project.title}
                   </h3>
 
-                  <div className="flex items-center gap-1.5 text-slate-200 text-xs font-medium">
-                    <MapPin size={13} className="text-[#F3DA90] shrink-0" />
+                  <div className="flex items-center gap-1.5 text-slate-600 text-xs font-medium">
+                    <MapPin size={13} className="text-[#B8860B] shrink-0" />
                     <span>{project.location}</span>
                   </div>
 
-                  <div className="pt-2 border-t border-white/10 space-y-1.5">
+                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
                     {project.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-1.5 text-slate-300 text-xs">
-                        <CheckCircle size={13} className="text-[#F3DA90] shrink-0" />
+                      <div key={i} className="flex items-center gap-1.5 text-slate-600 text-xs">
+                        <CheckCircle size={13} className="text-[#B8860B] shrink-0" />
                         <span>{h}</span>
                       </div>
                     ))}

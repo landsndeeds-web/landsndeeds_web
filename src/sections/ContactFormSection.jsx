@@ -45,10 +45,10 @@ const ContactFormSection = () => {
                 <MessageSquare size={14} />
                 Send a Message
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
                 For More Details, <span className="gold-gradient">Contact Us!</span>
               </h2>
-              <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+              <p className="text-gray-500 text-base md:text-lg leading-relaxed">
                 Whether you need a legal opinion, due diligence report, registration assistance, or property consultation — our experts are ready to guide you at every step.
               </p>
             </div>
@@ -56,7 +56,7 @@ const ContactFormSection = () => {
             {/* Contact Quick Info */}
             <div className="bg-slate-50 rounded-2xl border border-gray-200/80 p-5 sm:p-6 space-y-4">
               {[
-                { icon: MapPin, title: 'Head Office (Coimbatore)', body: 'No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.' },
+                { icon: MapPin, title: 'Coimbatore Office', body: '42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.' },
                 { icon: MapPin, title: 'Bangalore Office', body: 'X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.' },
                 { icon: Phone, title: 'Phone Numbers', body: '0422-4359777 | +91 70105 92827 | +91 99449 92530' },
                 { icon: Mail, title: 'Email Address', body: 'landsndeeds@gmail.com' },
@@ -77,7 +77,7 @@ const ContactFormSection = () => {
             <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm h-44 sm:h-52">
               <iframe
                 title="Lands N Deeds Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.5!2d76.9858!3d11.0108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859a5b93f4bc7%3A0xb86a9e3f9b9bd254!2sSowripalayam%2C%20Coimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps?q=Landsndeeds,+42,+W+Club+Rd,+Race+Course,+Gopalapuram,+Coimbatore,+Tamil+Nadu+641018&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

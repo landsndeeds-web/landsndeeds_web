@@ -13,8 +13,8 @@ const HomeOfficeIntro = () => {
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           
           {/* Left Column: Photo of Race Course Office */}
-          <div className="lg:col-span-6 relative order-2 lg:order-1">
-            <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[260px] sm:max-h-[380px] lg:max-h-none w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
+          <div className="lg:col-span-5 relative order-2 lg:order-1">
+            <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[260px] sm:max-h-[340px] lg:max-h-[340px] w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
               <img
                 src={officeImg}
                 alt="Lands N Deeds Race Course Office, Coimbatore"
@@ -45,7 +45,7 @@ const HomeOfficeIntro = () => {
           </div>
 
           {/* Right Column: Text Explaining What We Do */}
-          <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
+          <div className="lg:col-span-7 space-y-5 order-1 lg:order-2">
             <div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#0D1B2A] leading-[1.12] tracking-tight">
                 Who We Are & <span className="bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#C5A059] bg-clip-text text-transparent">What We Do</span>
@@ -59,26 +59,6 @@ const HomeOfficeIntro = () => {
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-normal">
               Welcome to Lands N Deeds, Coimbatore’s premier real estate firm dedicated to helping you seamlessly buy, sell, and lease all types of lands, buildings, plots, and flats. As a RERA-registered official channel partner with a robust network across South India, we bring you premium layout, apartment, and industrial options. Our core distinction lies in our unified panel of retired experts specialized in Law, Land Records, Town & Country Planning, and Registration. We conduct a meticulous, 360-degree legal due diligence process that safeguards your investments from initial document verification to final registry filing. Experience a secure, stress-free real estate journey backed by certified experts and complete legal transparency.
             </p>
-
-            {/* Key Assurance Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm transition-all hover:shadow-md hover:border-[#C5A059]">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#1A335E] flex items-center justify-center shrink-0 ring-1 ring-amber-100">
-                  <ShieldCheck size={20} className="text-[#1A335E]" />
-                </div>
-                <span className="text-sm sm:text-base font-bold text-slate-900">
-                  360° Title & Document Scrutiny
-                </span>
-              </div>
-              <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm transition-all hover:shadow-md hover:border-emerald-300">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 ring-1 ring-emerald-100">
-                  <CheckCircle2 size={20} className="text-emerald-600" />
-                </div>
-                <span className="text-sm sm:text-base font-bold text-slate-900">
-                  Coimbatore · Chennai · Bengaluru
-                </span>
-              </div>
-            </div>
           </div>
 
         </div>

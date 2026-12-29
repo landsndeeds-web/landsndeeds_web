@@ -29,7 +29,7 @@ const ContactHero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-tight"
           >
             Get in Touch <span className="gold-gradient">With Us</span>
           </motion.h1>
@@ -38,7 +38,7 @@ const ContactHero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="!text-gray-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-normal"
+            className="!text-gray-200 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-normal"
           >
             Whether you're buying, selling, leasing, or need due diligence — our team of former IAS, IRS, and Revenue experts are just a call away.
           </motion.p>

@@ -172,7 +172,7 @@ const AboutVisionMission = () => {
       <div className="container mx-auto px-6 relative z-10">
         
         {/* Header Section */}
-        <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
+        <div className="max-w-3xl mb-8 md:mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF5EB] text-[#8C6D23] border border-[#E7D6A7] text-xs font-bold uppercase tracking-wider shadow-xs">
             <Sparkles size={14} className="text-[#B8860B]" />
             Purpose, Mission & Strategic Goals
@@ -185,12 +185,12 @@ const AboutVisionMission = () => {
             </span>
           </h2>
           
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed font-normal">
             Bridging legal integrity, administrative authority, and modern real estate diligence to ensure every land deal in Tamil Nadu is 100% verified and secure.
           </p>
 
           {/* Perspective View Switcher */}
-          <div className="pt-2 flex items-center justify-center">
+          <div className="pt-2 flex items-center">
             <div className="inline-flex p-1 rounded-2xl bg-white border border-slate-200/90 shadow-sm backdrop-blur-md">
               <button
                 onClick={() => setActiveView('bento')}

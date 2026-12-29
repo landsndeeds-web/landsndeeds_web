@@ -39,7 +39,7 @@ const HomeShieldSection = () => {
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8 pb-5 border-b border-slate-200/80">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-4xl space-y-2">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#0D1B2A] tracking-tight leading-tight">
               The 360° Shield • <span className="bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#C5A059] bg-clip-text text-transparent">Core Expertise</span>
             </h2>
@@ -67,11 +67,11 @@ const HomeShieldSection = () => {
                     <Icon size={19} />
                   </div>
 
-                  <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0D1B2A] text-sm md:text-base leading-snug">
+                  <h3 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#0D1B2A] text-base md:text-lg leading-snug">
                     {item.title}
                   </h3>
 
-                  <p className="text-slate-600 text-xs sm:text-[13.5px] leading-relaxed">
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                     {item.description}
                   </p>
 
@@ -80,7 +80,7 @@ const HomeShieldSection = () => {
                     {item.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide border bg-amber-50 text-amber-900 border-amber-200/80 shadow-2xs"
+                        className="px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide border bg-amber-50 text-amber-900 border-amber-200/80 shadow-2xs"
                       >
                         {tag}
                       </span>

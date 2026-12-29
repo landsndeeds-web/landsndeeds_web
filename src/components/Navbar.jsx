@@ -38,8 +38,8 @@ const Navbar = () => {
         <div className="container mx-auto px-6 flex justify-between items-center">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-16 h-16 md:w-20 md:h-20 overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <img src={logo} alt="LandsnDeeds Logo" className="w-full h-full object-contain border-none" />
+            <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <img src={logo} alt="LandsnDeeds Logo" className="w-full h-full object-contain border-none scale-125" />
             </div>
           </Link>
 
