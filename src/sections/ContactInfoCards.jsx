@@ -4,9 +4,9 @@ import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 const contactCards = [
   {
     icon: MapPin,
-    title: 'Head Office',
+    title: 'Our Offices',
     lines: [
-      'Coimbatore: No: 62, GV Residency, Sowripalayam, Coimbatore – 641028.',
+      'Coimbatore: 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.',
       'Bangalore: X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.',
     ],
     cta: {
@@ -77,7 +77,7 @@ const ContactInfoCards = () => {
                           <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">
                             <span className="text-[#1A335E] font-bold">Coimbatore:</span>{' '}
                             <a
-                              href="https://maps.google.com/?q=No+62+GV+Residency+Sowripalayam+Coimbatore+641028"
+                              href="https://maps.app.goo.gl/dFUv4femmkoFurBy8"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="hover:text-[#1A335E] underline decoration-slate-300 underline-offset-2 transition-colors"

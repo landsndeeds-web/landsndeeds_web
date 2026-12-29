@@ -199,10 +199,10 @@ const HomeClientLogos = () => {
                   <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-[#FBBF24] mb-3">
                     <Icon size={20} />
                   </div>
-                  <div className="text-2xl sm:text-3xl font-['Plus_Jakarta_Sans',sans-serif] font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+                  <div className="text-xl sm:text-2xl font-['Plus_Jakarta_Sans',sans-serif] font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
                     {stat.value}
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                  <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">
                     {stat.label}
                   </div>
                 </div>
