@@ -62,7 +62,7 @@ const AboutTeam = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-8 space-y-2.5 max-w-2xl mx-auto">
+        <div className="max-w-3xl mb-8 md:mb-10 space-y-3">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 font-extrabold tracking-wider uppercase text-xs shadow-xs">
             <UserCheck size={14} className="text-[#C5A059]" />
             Our Leadership &amp; Experts
@@ -76,7 +76,7 @@ const AboutTeam = () => {
         </div>
 
         {/* Compact Team Grid */}
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {team.map((member, i) => (
             <motion.div
               key={i}
@@ -91,7 +91,7 @@ const AboutTeam = () => {
 
               <div>
                 {/* Photo Container - Compact & Framed */}
-                <div className="h-44 sm:h-48 w-full rounded-xl overflow-hidden relative bg-slate-100 mb-2.5 border border-slate-100 group-hover:border-amber-200 transition-colors">
+                <div className="h-32 sm:h-36 w-full rounded-xl overflow-hidden relative bg-slate-100 mb-2.5 border border-slate-100 group-hover:border-amber-200 transition-colors">
                   <img
                     src={member.image}
                     alt={member.name}
