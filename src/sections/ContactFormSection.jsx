@@ -77,7 +77,7 @@ const ContactFormSection = () => {
             <div className="rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm h-44 sm:h-52">
               <iframe
                 title="Lands N Deeds Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.5!2d76.9858!3d11.0108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859a5b93f4bc7%3A0xb86a9e3f9b9bd254!2sSowripalayam%2C%20Coimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps?q=42,+W+Club+Rd,+Race+Course,+Gopalapuram,+Coimbatore,+Tamil+Nadu+641018&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
