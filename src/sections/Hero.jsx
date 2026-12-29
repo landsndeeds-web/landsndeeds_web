@@ -90,7 +90,7 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/40 via-transparent to-black/15 z-[1]" />
       </div>
 
-      <div ref={textContainerRef} className="container mx-auto px-6 relative z-10">
+      <div ref={textContainerRef} className="container mx-auto px-6 relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div className="max-w-3xl space-y-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
           <div className="overflow-hidden">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-['Plus_Jakarta_Sans',sans-serif] font-black !text-white leading-[1.15] tracking-tight">
@@ -109,6 +109,31 @@ const Hero = () => {
               {currentSlide.subtext}
             </p>
           </div>
+        </div>
+
+        {/* Right Side: Expert In Box */}
+        <div className="bg-[#0D1B2A]/80 backdrop-blur-md border border-[#F3DA90]/40 rounded-2xl p-6 sm:p-7 text-white shadow-2xl max-w-sm w-full shrink-0">
+          <h3 className="text-lg sm:text-xl font-['Plus_Jakarta_Sans',sans-serif] font-extrabold !text-[#F3DA90] uppercase tracking-wider mb-3.5">
+            Expert in
+          </h3>
+          <ul className="space-y-2.5 text-base sm:text-lg font-semibold text-white">
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F3DA90] shrink-0" />
+              <span>Legal Services</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F3DA90] shrink-0" />
+              <span>Consultation</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F3DA90] shrink-0" />
+              <span>360° Due Diligence</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F3DA90] shrink-0" />
+              <span>Digital Survey</span>
+            </li>
+          </ul>
         </div>
       </div>
 
