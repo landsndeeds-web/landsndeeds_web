@@ -6,7 +6,7 @@ const contactCards = [
     icon: MapPin,
     title: 'Our Offices',
     lines: [
-      'Coimbatore: 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.',
+      'Coimbatore: 42, West Club Road, Race Course, Coimbatore - 641018.',
       'Bangalore: X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.',
     ],
     cta: {
