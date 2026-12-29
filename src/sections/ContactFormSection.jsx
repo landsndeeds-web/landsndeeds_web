@@ -45,10 +45,10 @@ const ContactFormSection = () => {
                 <MessageSquare size={14} />
                 Send a Message
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#1A335E] leading-tight">
                 For More Details, <span className="gold-gradient">Contact Us!</span>
               </h2>
-              <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+              <p className="text-gray-500 text-base md:text-lg leading-relaxed">
                 Whether you need a legal opinion, due diligence report, registration assistance, or property consultation — our experts are ready to guide you at every step.
               </p>
             </div>
