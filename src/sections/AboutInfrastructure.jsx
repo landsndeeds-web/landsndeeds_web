@@ -66,7 +66,7 @@ const AboutInfrastructure = () => {
                 <div className="flex items-start gap-2.5">
                   <MapPin size={16} className="text-[#E5C378] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#E5C378] text-[11px] uppercase tracking-wider">Our Locations</h4>
+                    <h4 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold !text-[#F3DA90] text-[11px] uppercase tracking-wider">Our Locations</h4>
                     <p className="text-slate-100 text-xs mt-0.5 leading-relaxed">
                       <strong>Coimbatore:</strong> 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.
                     </p>
