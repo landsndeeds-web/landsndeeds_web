@@ -13,8 +13,8 @@ const HomeOfficeIntro = () => {
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           
           {/* Left Column: Photo of Race Course Office */}
-          <div className="lg:col-span-6 relative order-2 lg:order-1">
-            <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[260px] sm:max-h-[380px] lg:max-h-none w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
+          <div className="lg:col-span-5 relative order-2 lg:order-1">
+            <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[260px] sm:max-h-[340px] lg:max-h-[340px] w-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-slate-200/80 group">
               <img
                 src={officeImg}
                 alt="Lands N Deeds Race Course Office, Coimbatore"
@@ -45,7 +45,7 @@ const HomeOfficeIntro = () => {
           </div>
 
           {/* Right Column: Text Explaining What We Do */}
-          <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
+          <div className="lg:col-span-7 space-y-5 order-1 lg:order-2">
             <div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-['Plus_Jakarta_Sans',sans-serif] font-black text-[#0D1B2A] leading-[1.12] tracking-tight">
                 Who We Are & <span className="bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#C5A059] bg-clip-text text-transparent">What We Do</span>
