@@ -68,7 +68,7 @@ const AboutInfrastructure = () => {
                   <div>
                     <h4 className="font-['Plus_Jakarta_Sans',sans-serif] font-bold !text-[#F3DA90] text-[11px] uppercase tracking-wider">Our Locations</h4>
                     <p className="text-slate-100 text-xs mt-0.5 leading-relaxed">
-                      <strong>Coimbatore:</strong> 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.
+                      <strong>Coimbatore:</strong> 42, West Club Road, Race Course, Coimbatore - 641018.
                     </p>
                     <p className="text-slate-100 text-xs mt-1 leading-relaxed">
                       <strong>Bangalore:</strong> X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.

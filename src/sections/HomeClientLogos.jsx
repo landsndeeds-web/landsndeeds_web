@@ -190,17 +190,19 @@ const HomeClientLogos = () => {
         </div>
 
         {/* Bottom Trust Metrics Bar */}
-        <div className="mt-10 sm:mt-12 bg-gradient-to-r from-[#0D1B2A] via-[#1A335E] to-[#0D1B2A] rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-950/10 border border-slate-700/50">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+        <div className="mt-6 bg-gradient-to-r from-[#0D1B2A] via-[#1A335E] to-[#0D1B2A] rounded-2xl py-2.5 px-4 sm:py-3 sm:px-6 text-white shadow-xl shadow-slate-950/10 border border-slate-700/50">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             {stats.map((stat, sIdx) => {
               const Icon = stat.icon;
               return (
-                <div key={sIdx} className={`flex flex-col items-center text-center ${sIdx !== 0 ? 'pt-4 lg:pt-0 lg:pl-6' : ''}`}>
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-[#FBBF24] mb-3">
-                    <Icon size={20} />
-                  </div>
-                  <div className="text-xl sm:text-2xl font-['Plus_Jakarta_Sans',sans-serif] font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
-                    {stat.value}
+                <div key={sIdx} className={`flex flex-col items-center text-center ${sIdx !== 0 ? 'pt-2 lg:pt-0 lg:pl-3' : ''}`}>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-md bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-[#FBBF24]">
+                      <Icon size={13} />
+                    </div>
+                    <div className="text-lg sm:text-xl font-['Plus_Jakarta_Sans',sans-serif] font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+                      {stat.value}
+                    </div>
                   </div>
                   <div className="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">
                     {stat.label}

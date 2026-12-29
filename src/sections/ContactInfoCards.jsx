@@ -6,7 +6,7 @@ const contactCards = [
     icon: MapPin,
     title: 'Our Offices',
     lines: [
-      'Coimbatore: 42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.',
+      'Coimbatore: 42, West Club Road, Race Course, Coimbatore - 641018.',
       'Bangalore: X204, Concorde Silicon Valley, Neeladiri Road, Electronic City phase I, Bangalore - 560100.',
     ],
     cta: {
@@ -78,13 +78,13 @@ const ContactInfoCards = () => {
                     {card.lines.map((line, i) => {
                       if (line.startsWith('Coimbatore:')) {
                         return (
-                          <p key={i} className="text-gray-500 text-sm sm:text-base leading-relaxed">
+                          <p key={i} className="text-slate-800 text-sm sm:text-base leading-relaxed">
                             <span className="text-[#1A335E] font-bold">Coimbatore:</span>{' '}
                             <a
                               href="https://maps.app.goo.gl/dFUv4femmkoFurBy8"
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="hover:text-[#1A335E] underline decoration-slate-300 underline-offset-2 transition-colors"
+                              className="hover:text-[#B8860B] underline decoration-slate-300 underline-offset-2 transition-colors"
                             >
                               {line.replace('Coimbatore:', '').trim()}
                             </a>
@@ -93,7 +93,7 @@ const ContactInfoCards = () => {
                       }
                       if (line.startsWith('Bangalore:')) {
                         return (
-                          <p key={i} className="text-gray-500 text-sm sm:text-base leading-relaxed">
+                          <p key={i} className="text-slate-800 text-sm sm:text-base leading-relaxed">
                             <span className="text-[#B8860B] font-bold">Bangalore:</span>{' '}
                             <a
                               href="https://www.google.com/maps/place/12%C2%B050'17.7%22N+77%C2%B039'07.5%22E/@12.8382454,77.6495095,858m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d12.8382454!4d77.6520844?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
@@ -107,7 +107,7 @@ const ContactInfoCards = () => {
                         );
                       }
                       return (
-                        <p key={i} className="text-gray-500 text-xs sm:text-sm leading-relaxed">{line}</p>
+                        <p key={i} className="text-slate-800 text-xs sm:text-sm leading-relaxed">{line}</p>
                       );
                     })}
                   </div>

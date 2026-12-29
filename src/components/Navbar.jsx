@@ -80,17 +80,6 @@ const Navbar = () => {
               <span>Get in Touch</span>
               <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 text-[#0D1B2A]" />
             </Link>
-
-            {/* Login — crisp navy outlined pill */}
-            <a
-              href="https://soft.landsndeeds.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              id="navbar-login-btn"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-black text-xs uppercase tracking-wider text-[#0D1B2A] border-2 border-[#0D1B2A] bg-transparent hover:bg-[#0D1B2A] hover:text-[#F3DA90] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
-            >
-              Login
-            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -130,16 +119,6 @@ const Navbar = () => {
             </Link>
           );
         })}
-        
-        <a
-          href="https://soft.landsndeeds.com/login"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="text-lg font-extrabold text-[#0D1B2A] hover:text-[#B8860B] transition-colors uppercase tracking-wider py-1.5 block w-full text-center"
-        >
-          Login
-        </a>
         
         <Link
           to="/contact"

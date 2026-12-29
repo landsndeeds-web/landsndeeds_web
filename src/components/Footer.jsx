@@ -88,7 +88,7 @@ const Footer = () => {
                       rel="noopener noreferrer"
                       className="text-slate-300 hover:text-[#F3DA90] transition-colors no-underline"
                     >
-                      42, W Club Rd, Race Course, Gopalapuram, Coimbatore, Tamil Nadu 641018.
+                      42, West Club Road, Race Course, Coimbatore - 641018.
                     </a>
                   </div>
                   <div>
