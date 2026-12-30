@@ -86,7 +86,7 @@ const Hero = () => {
           />
         ))}
         {/* Balanced overlay: keeps the banner images clear and visible while ensuring sharp text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1B2A]/85 via-[#0D1B2A]/45 to-transparent z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1B2A]/85 via-[#0D1B2A]/55 to-[#0D1B2A]/75 z-[1]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/40 via-transparent to-black/15 z-[1]" />
       </div>
 
@@ -111,12 +111,12 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Side: Expert In Box */}
-        <div className="bg-[#0D1B2A]/80 backdrop-blur-md border border-[#F3DA90]/40 rounded-2xl p-6 sm:p-7 text-white shadow-2xl max-w-sm w-full shrink-0">
-          <h3 className="text-lg sm:text-xl font-['Plus_Jakarta_Sans',sans-serif] font-extrabold !text-[#F3DA90] uppercase tracking-wider mb-3.5">
+        {/* Right Side: Expert In */}
+        <div className="text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] max-w-md w-full shrink-0">
+          <h3 className="text-2xl sm:text-3xl font-['Plus_Jakarta_Sans',sans-serif] font-extrabold !text-[#F3DA90] uppercase tracking-wider mb-4">
             Expert in
           </h3>
-          <ul className="space-y-2.5 text-base sm:text-lg font-semibold text-white">
+          <ul className="space-y-3 text-xl sm:text-2xl font-semibold text-white">
             <li className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F3DA90] shrink-0" />
               <span>Legal Services</span>
