@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, User, Mail, Phone, MessageSquare, CheckCircle2, MapPin, ChevronDown } from 'lucide-react';
+import { sendFormEmail } from '../utils/sendFormEmail';
 
 const serviceOptions = [
   'Property - Legal Services',
@@ -64,7 +65,9 @@ const ContactFormSection = () => {
     setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
-  const handleSubmit = (e) => {
+  const [isSending, setIsSending] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {
       name: validateField('name', form.name),
@@ -75,7 +78,23 @@ const ContactFormSection = () => {
     };
     setErrors(newErrors);
     if (Object.values(newErrors).some(Boolean)) return;
-    setSubmitted(true);
+
+    setIsSending(true);
+    try {
+      await sendFormEmail(`New Contact Inquiry: ${form.service}`, {
+        'Full Name': form.name,
+        'Mobile Number': form.phone,
+        'Email Address': form.email,
+        'Service Interested In': form.service,
+        Message: form.message,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      setSubmitted(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (

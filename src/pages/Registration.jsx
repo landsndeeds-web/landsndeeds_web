@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { CheckCircle2, Send, Building2, ShoppingBag, Wrench } from 'lucide-react';
+import { sendFormEmail } from '../utils/sendFormEmail';
 
 const TABS = [
   { id: 'sell', label: 'Sell', icon: Building2 },
@@ -69,8 +70,20 @@ const Registration = () => {
     document.title = 'Property Registration | Lands N Deeds';
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const tabLabel = TABS.find((t) => t.id === activeTab)?.label || activeTab;
+    const payload =
+      activeTab === 'sell'
+        ? { ...sellData, expectedPrice: formatBudget(sellData.expectedPrice) }
+        : activeTab === 'buy'
+          ? { ...buyData, budget: formatBudget(buyData.budget) }
+          : maintenanceData;
+    try {
+      await sendFormEmail(`New Property Registration (${tabLabel})`, payload);
+    } catch (err) {
+      console.error(err);
+    }
     setSubmitted(true);
   };
 

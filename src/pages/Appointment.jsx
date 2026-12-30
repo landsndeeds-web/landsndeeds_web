@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Scale, ShieldCheck, Users, Calendar, CheckCircle2, Send } from 'lucide-react';
+import { sendFormEmail } from '../utils/sendFormEmail';
 
 const appointmentServices = [
   {
@@ -68,8 +69,21 @@ const Appointment = () => {
     document.title = 'Book an Appointment | Lands N Deeds';
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      await sendFormEmail(`New Appointment Request: ${selectedService}`, {
+        Service: selectedService,
+        'Full Name': formData.name,
+        'Phone Number': formData.phone,
+        'Email Address': formData.email || 'Not provided',
+        'Preferred Date': formData.preferredDate,
+        'Preferred Time': formData.preferredTime || 'Not provided',
+        Notes: formData.message || 'None',
+      });
+    } catch (err) {
+      console.error(err);
+    }
     setSubmitted(true);
   };
 
