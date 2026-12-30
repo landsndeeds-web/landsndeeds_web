@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, User, Mail, Phone, MessageSquare, CheckCircle2, MapPin, ChevronDown } from 'lucide-react';
+import { sendFormEmail } from '../utils/sendFormEmail';
 
 const serviceOptions = [
   'Property - Legal Services',
@@ -13,15 +14,87 @@ const serviceOptions = [
   'Other',
 ];
 
+const validateField = (name, value) => {
+  const trimmed = value.trim();
+  switch (name) {
+    case 'name':
+      if (!trimmed) return 'Full Name must be filled out.';
+      if (trimmed.length < 2) return 'Full name must be at least 2 characters.';
+      if (trimmed.length > 50) return 'Full name cannot exceed 50 characters.';
+      if (!/^[a-zA-Z\s.]+$/.test(trimmed)) return 'Please enter a valid name (letters and spaces only).';
+      return '';
+    case 'phone': {
+      if (!trimmed) return 'Mobile Number must be filled out.';
+      const digits = trimmed.replace(/\D/g, '');
+      if (digits.length !== 10) return 'Please enter a valid 10-digit mobile number.';
+      return '';
+    }
+    case 'email':
+      if (!trimmed) return 'Email Address must be filled out.';
+      if (trimmed.length > 100) return 'Email address cannot exceed 100 characters.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'Please enter a valid email address.';
+      return '';
+    case 'service':
+      if (!trimmed) return 'Service Interested In must be selected.';
+      return '';
+    case 'message':
+      if (!trimmed) return 'Your Message must be filled out.';
+      if (trimmed.length < 10) return 'Message must be at least 10 characters.';
+      if (trimmed.length > 1000) return 'Message cannot exceed 1000 characters.';
+      return '';
+    default:
+      return '';
+  }
+};
+
 const ContactFormSection = () => {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' });
+  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+    }
+  };
 
-  const handleSubmit = (e) => {
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+  };
+
+  const [isSending, setIsSending] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    const newErrors = {
+      name: validateField('name', form.name),
+      phone: validateField('phone', form.phone),
+      email: validateField('email', form.email),
+      service: validateField('service', form.service),
+      message: validateField('message', form.message),
+    };
+    setErrors(newErrors);
+    if (Object.values(newErrors).some(Boolean)) return;
+
+    setIsSending(true);
+    try {
+      await sendFormEmail(`New Contact Inquiry: ${form.service}`, {
+        'Full Name': form.name,
+        'Mobile Number': form.phone,
+        'Email Address': form.email,
+        'Service Interested In': form.service,
+        Message: form.message,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      setSubmitted(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -30,7 +103,7 @@ const ContactFormSection = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#1A335E]/3 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
 
           {/* ─── Left: Info Panel ─── */}
           <motion.div
@@ -94,9 +167,9 @@ const ContactFormSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 flex"
           >
-            <div className="bg-white rounded-2xl border border-gray-200/80 shadow-lg p-6 sm:p-8 md:p-10">
+            <div className="bg-white rounded-2xl border border-gray-200/80 shadow-lg p-6 sm:p-8 md:p-10 w-full h-full flex flex-col justify-between">
               <div className="mb-6 space-y-1">
                 <h3 className="text-xl sm:text-2xl font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#1A335E]">Send Us a Message</h3>
                 <p className="text-gray-500 text-sm">Fill in the form below and our team will respond within 24 hours.</p>
@@ -121,92 +194,130 @@ const ContactFormSection = () => {
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Name + Phone row */}
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label htmlFor="name" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                        <User size={12} className="text-[#D6B97B]" /> Full Name <span className="text-red-400">*</span>
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        className="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B] transition-all"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label htmlFor="phone" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                        <Phone size={12} className="text-[#D6B97B]" /> Phone Number <span className="text-red-400">*</span>
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={handleChange}
-                        placeholder="+91 XXXXX XXXXX"
-                        className="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B] transition-all"
-                      />
-                    </div>
+                <form onSubmit={handleSubmit} noValidate className="space-y-4 flex-1 flex flex-col justify-between">
+                  {/* Full Name */}
+                  <div className="space-y-1.5">
+                    <label htmlFor="name" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <User size={12} className="text-[#D6B97B]" /> Full Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      minLength={2}
+                      maxLength={50}
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder="e.g. Rajesh Kumar"
+                      className={`w-full px-4 py-3 bg-slate-50 border rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                        errors.name
+                          ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
+                          : 'border-gray-200 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B]'
+                      }`}
+                    />
+                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                  </div>
+
+                  {/* Mobile Number */}
+                  <div className="space-y-1.5">
+                    <label htmlFor="phone" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <Phone size={12} className="text-[#D6B97B]" /> Mobile Number <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      minLength={10}
+                      maxLength={10}
+                      required
+                      value={form.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      placeholder="e.g. 9876543210"
+                      className={`w-full px-4 py-3 bg-slate-50 border rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                        errors.phone
+                          ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
+                          : 'border-gray-200 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B]'
+                      }`}
+                    />
+                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                   </div>
 
                   {/* Email */}
                   <div className="space-y-1.5">
                     <label htmlFor="email" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Mail size={12} className="text-[#D6B97B]" /> Email Address <span className="text-red-400">*</span>
+                      <Mail size={12} className="text-[#D6B97B]" /> Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
                       id="email"
                       name="email"
                       type="email"
+                      maxLength={100}
                       required
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="your@email.com"
-                      className="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B] transition-all"
+                      onBlur={handleBlur}
+                      placeholder="e.g. rajesh.kumar@example.com"
+                      className={`w-full px-4 py-3 bg-slate-50 border rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                        errors.email
+                          ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
+                          : 'border-gray-200 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B]'
+                      }`}
                     />
+                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                   </div>
 
                   {/* Service Interested In */}
                   <div className="space-y-1.5">
                     <label htmlFor="service" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <ChevronDown size={12} className="text-[#D6B97B]" /> Service Interested In
+                      <ChevronDown size={12} className="text-[#D6B97B]" /> Service Interested In <span className="text-red-500">*</span>
                     </label>
                     <select
                       id="service"
                       name="service"
+                      required
                       value={form.service}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B] transition-all appearance-none"
+                      onBlur={handleBlur}
+                      className={`w-full px-4 py-3 bg-slate-50 border rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 transition-all appearance-none ${
+                        errors.service
+                          ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
+                          : 'border-gray-200 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B]'
+                      }`}
                     >
                       <option value="">— Select a service —</option>
                       {serviceOptions.map((opt, i) => (
                         <option key={i} value={opt}>{opt}</option>
                       ))}
                     </select>
+                    {errors.service && <p className="text-red-500 text-xs mt-1">{errors.service}</p>}
                   </div>
 
                   {/* Message */}
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 flex-1 flex flex-col">
                     <label htmlFor="message" className="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <MessageSquare size={12} className="text-[#D6B97B]" /> Your Message <span className="text-red-400">*</span>
+                      <MessageSquare size={12} className="text-[#D6B97B]" /> Your Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
                       id="message"
                       name="message"
-                      rows={5}
+                      rows={6}
+                      minLength={10}
+                      maxLength={1000}
                       required
                       value={form.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your property requirement, query or request…"
-                      className="w-full px-4 py-3 bg-slate-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B] transition-all resize-none"
+                      onBlur={handleBlur}
+                      placeholder="Describe your property requirement, location, or query (min 10 characters)..."
+                      className={`w-full flex-1 px-4 py-3 bg-slate-50 border rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all resize-none ${
+                        errors.message
+                          ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
+                          : 'border-gray-200 focus:ring-[#D6B97B]/50 focus:border-[#D6B97B]'
+                      }`}
                     />
+                    {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                   </div>
 
                   <button

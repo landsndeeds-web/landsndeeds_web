@@ -114,13 +114,13 @@ const ContactInfoCards = () => {
                 </div>
 
                 {(card.cta || card.secondaryCta) && (
-                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
                     {card.cta && (
                       <a
                         href={card.cta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#D6B97B] font-bold text-xs uppercase tracking-wider hover:gap-2.5 transition-all duration-300 no-underline"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A335E] text-[#F3DA90] hover:bg-[#0D1B2A] font-bold text-xs uppercase tracking-wider shadow-xs hover:gap-2.5 transition-all duration-300 no-underline"
                       >
                         {card.cta.label}
                         <ArrowRight size={13} />
@@ -131,7 +131,7 @@ const ContactInfoCards = () => {
                         href={card.secondaryCta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#1A335E] font-bold text-xs uppercase tracking-wider hover:gap-2.5 transition-all duration-300 no-underline"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF5EB] text-[#9A7010] border border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-[#0D1B2A] font-bold text-xs uppercase tracking-wider shadow-xs hover:gap-2.5 transition-all duration-300 no-underline"
                       >
                         {card.secondaryCta.label}
                         <ArrowRight size={13} />
