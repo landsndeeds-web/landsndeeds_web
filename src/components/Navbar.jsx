@@ -31,8 +31,8 @@ const Navbar = () => {
       <nav
         className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 font-['Plus_Jakarta_Sans',sans-serif] ${
           isScrolled
-            ? 'py-2.5 bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] border-b border-slate-100'
-            : 'py-3.5 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm'
+            ? 'py-2.5 bg-white/95 backdrop-blur-md shadow-[0_12px_36px_rgba(13,27,42,0.22)] border-b border-slate-200'
+            : 'py-3.5 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-[0_10px_30px_rgba(13,27,42,0.18)]'
         }`}
       >
         <div className="container mx-auto px-6 flex justify-between items-center">
