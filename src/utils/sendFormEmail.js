@@ -58,14 +58,15 @@ export const sendFormEmail = async (subject, payload) => {
       _subject: subject,
       _template: 'box',
       _captcha: 'false',
-      _autoresponse: 'Thank you for contacting Lands N Deeds. We have received your submission and our team will reach out within 24 hours.',
       ...payload,
     }),
   });
 
-  if (!response.ok) {
-    throw new Error('Failed to send email. Please try again.');
+  const data = await response.json();
+
+  if (!response.ok || data.success === 'false' || data.success === false) {
+    throw new Error(data.message || 'Failed to send email. Please try again.');
   }
 
-  return response.json();
+  return data;
 };
